@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 2 Worksheet 3 - Formative Assessment Tool</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: #f5f7fa;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .header h1 {
+            font-size: 28px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 16px;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .instructions {
+            background: #e8f4f8;
+            border-left: 4px solid #3498db;
+            padding: 20px;
+            margin-bottom: 30px;
+            border-radius: 5px;
+        }
+        
+        .instructions h2 {
+            color: #2980b9;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .instructions ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        .instructions li {
+            margin: 5px 0;
+        }
+        
+        .assessment-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px solid #e1e8ed;
+        }
+        
+        .section-header {
+            background: #667eea;
+            color: white;
+            padding: 15px 20px;
+            margin: -25px -25px 20px -25px;
+            border-radius: 6px 6px 0 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+        
+        .student-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .form-group input[type="text"],
+        .form-group input[type="date"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #e1e8ed;
+            border-radius: 5px;
+            font-size: 14px;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .form-group textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e1e8ed;
+            border-radius: 5px;
+            font-size: 14px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            resize: vertical;
+            transition: border-color 0.3s;
+        }
+        
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .task-description {
+            background: white;
+            padding: 15px;
+            border-left: 4px solid #764ba2;
+            margin-bottom: 15px;
+            border-radius: 5px;
+        }
+        
+        .task-description h4 {
+            color: #764ba2;
+            margin-bottom: 8px;
+        }
+        
+        .criteria-box {
+            background: #fff9e6;
+            border: 1px solid #ffc107;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+        
+        .criteria-box h4 {
+            color: #f57c00;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .criteria-box ul {
+            margin-left: 20px;
+            font-size: 13px;
+        }
+        
+        .criteria-box li {
+            margin: 5px 0;
+        }
+        
+        .assess-button {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            font-weight: 600;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+        }
+        
+        .assess-button:hover {
+            background: #5568d3;
+        }
+        
+        .assess-button:active {
+            transform: scale(0.98);
+        }
+        
+        .feedback-panel {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border-radius: 5px;
+            border: 2px solid #e1e8ed;
+            display: none;
+        }
+        
+        .feedback-panel.show {
+            display: block;
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .feedback-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #e1e8ed;
+        }
+        
+        .grade-badge {
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px 20px;
+            border-radius: 5px;
+            margin-right: 20px;
+        }
+        
+        .grade-9 { background: #4caf50; color: white; }
+        .grade-8 { background: #66bb6a; color: white; }
+        .grade-7 { background: #81c784; color: white; }
+        .grade-6 { background: #aed581; color: white; }
+        .grade-5 { background: #ffb74d; color: white; }
+        .grade-4 { background: #ff9800; color: white; }
+        .grade-below { background: #ff5722; color: white; }
+        
+        .feedback-summary h3 {
+            color: #2c3e50;
+            font-size: 18px;
+            margin-bottom: 5px;
+        }
+        
+        .feedback-summary p {
+            color: #7f8c8d;
+            font-size: 14px;
+        }
+        
+        .feedback-section {
+            margin: 20px 0;
+        }
+        
+        .feedback-section h4 {
+            color: #667eea;
+            font-size: 16px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .feedback-section h4::before {
+            content: "✓";
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: #4caf50;
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 10px;
+            font-size: 14px;
+        }
+        
+        .feedback-section.needs-improvement h4::before {
+            content: "!";
+            background: #ff9800;
+        }
+        
+        .feedback-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feedback-list li {
+            padding: 10px 15px;
+            margin: 8px 0;
+            background: #f8f9fa;
+            border-left: 3px solid #667eea;
+            border-radius: 3px;
+        }
+        
+        .feedback-list.needs-improvement li {
+            border-left-color: #ff9800;
+        }
+        
+        .next-steps {
+            background: #e8f5e9;
+            border: 2px solid #4caf50;
+            padding: 20px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        
+        .next-steps h4 {
+            color: #2e7d32;
+            margin-bottom: 10px;
+        }
+        
+        .specific-examples {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 15px;
+            font-size: 14px;
+        }
+        
+        .specific-examples h5 {
+            color: #e65100;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        
+        .specific-examples pre {
+            background: white;
+            padding: 10px;
+            border-radius: 3px;
+            overflow-x: auto;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .word-count {
+            text-align: right;
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .clear-button {
+            background: #95a5a6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .clear-button:hover {
+            background: #7f8c8d;
+        }
+        
+        .print-button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            font-size: 14px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+            transition: background 0.3s;
+        }
+        
+        .print-button:hover {
+            background: #2980b9;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .assess-button, .clear-button, .print-button {
+                display: none;
+            }
+            .feedback-panel {
+                border: 1px solid #000;
+            }
+        }
+        
+        .tip {
+            background: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 12px;
+            margin: 10px 0;
+            border-radius: 3px;
+            font-size: 13px;
+        }
+        
+        .progress-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 5px;
+        }
+        
+        .progress-item {
+            text-align: center;
+            flex: 1;
+        }
+        
+        .progress-item .number {
+            font-size: 24px;
+            font-weight: bold;
+            color: #667eea;
+        }
+        
+        .progress-item .label {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>📝 Formative Assessment Tool</h1>
+        <p>Module 2, Worksheet 3: Structural Analysis - Online Tutor Interface</p>
+    </div>
+    
+    <div class="content">
+        <div class="instructions">
+            <h2>🎯 How to Use This Assessment Tool</h2>
+            <ul>
+                <li><strong>Step 1:</strong> Enter student name and date</li>
+                <li><strong>Step 2:</strong> Copy and paste the student's response into the relevant text area</li>
+                <li><strong>Step 3:</strong> Click "Assess This Response" to generate detailed formative feedback</li>
+                <li><strong>Step 4:</strong> Review the feedback, grade indicators, and specific next steps</li>
+                <li><strong>Step 5:</strong> Use the "Print Feedback" button to save or share with the student</li>
+            </ul>
+            <div class="tip">
+                <strong>💡 Tip:</strong> This tool uses keyword analysis, structural patterns, and linguistic features to provide instant formative feedback. While automated, it's designed to mirror examiner thinking and support tutor decision-making.
+            </div>
+        </div>
+        
+        <!-- Student Information -->
+        <div class="student-info">
+            <div class="form-group">
+                <label for="studentName">Student Name:</label>
+                <input type="text" id="studentName" placeholder="Enter student name">
+            </div>
+            <div class="form-group">
+                <label for="assessmentDate">Assessment Date:</label>
+                <input type="date" id="assessmentDate">
+            </div>
+        </div>
+        
+        <!-- Part C: Guided Practice 1 Assessment -->
+        <div class="assessment-section">
+            <div class="section-header">Part C: Guided Practice 1 - Middle Section Analysis</div>
+            
+            <div class="task-description">
+                <h4>Task: Analyse the middle section of the extract</h4>
+                <p>Students should identify structural features and explain their effects on the reader.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="partC_response">Paste Student's Response Here:</label>
+                <textarea id="partC_response" placeholder="Copy and paste the student's complete response for Part C here...
+
+Expected: 3-4 sentences explaining shifts in focus, use of flashback/memory, pace changes, and effects on reader."></textarea>
+                <div class="word-count" id="partC_wordcount">Word count: 0</div>
+            </div>
+            
+            <div class="criteria-box">
+                <h4>📊 Assessment Criteria - Part C</h4>
+                <ul>
+                    <li><strong>Grade 7-9:</strong> Clear identification of 3+ structural features with detailed explanation of effects; uses subject terminology accurately</li>
+                    <li><strong>Grade 5-6:</strong> Identifies 2-3 features with some explanation; developing use of terminology</li>
+                    <li><strong>Grade 3-4:</strong> Basic identification with limited explanation; simple terminology</li>
+                </ul>
+            </div>
+            
+            <button class="assess-button" onclick="assessPartC()">Assess This Response</button>
+            <button class="clear-button" onclick="clearPartC()">Clear</button>
+            
+            <div class="feedback-panel" id="partC_feedback"></div>
+        </div>
+        
+        <!-- Part D: Guided Practice 2 Assessment -->
+        <div class="assessment-section">
+            <div class="section-header">Part D: Guided Practice 2 - Ending Section Analysis</div>
+            
+            <div class="task-description">
+                <h4>Task: Analyse the ending section with less scaffolding</h4>
+                <p>Students should write 2 paragraphs: one on the isolated sentence, one on the final line, using WHAT-HOW-WHY framework.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="partD_response">Paste Student's Response Here:</label>
+                <textarea id="partD_response" placeholder="Copy and paste the student's complete response for Part D here...
+
+Expected: 2 developed paragraphs with structural feature identification, effect explanation, and purpose linking."></textarea>
+                <div class="word-count" id="partD_wordcount">Word count: 0</div>
+            </div>
+            
+            <div class="criteria-box">
+                <h4>📊 Assessment Criteria - Part D</h4>
+                <ul>
+                    <li><strong>Grade 7-9:</strong> Two well-developed paragraphs; clear WHAT-HOW-WHY structure; sophisticated explanation of writer's choices</li>
+                    <li><strong>Grade 5-6:</strong> Paragraphs present but may be uneven; addresses most elements; developing explanations</li>
+                    <li><strong>Grade 3-4:</strong> Brief responses; basic observations; limited development</li>
+                </ul>
+            </div>
+            
+            <button class="assess-button" onclick="assessPartD()">Assess This Response</button>
+            <button class="clear-button" onclick="clearPartD()">Clear</button>
+            
+            <div class="feedback-panel" id="partD_feedback"></div>
+        </div>
+        
+        <!-- Part E: Independent Task Assessment -->
+        <div class="assessment-section">
+            <div class="section-header">Part E: Independent Task - "The Letter" Extract Analysis</div>
+            
+            <div class="task-description">
+                <h4>Task: Complete structural analysis of "The Letter" extract</h4>
+                <p>Students should write 3-4 paragraphs analysing how the extract is structured, covering beginning, middle, and end.</p>
+            </div>
+            
+            <div class="form-group">
+                <label for="partE_response">Paste Student's Response Here:</label>
+                <textarea id="partE_response" placeholder="Copy and paste the student's complete response for Part E here...
+
+Expected: 3-4 well-developed paragraphs with clear structural analysis covering the whole extract." style="min-height: 250px;"></textarea>
+                <div class="word-count" id="partE_wordcount">Word count: 0</div>
+            </div>
+            
+            <div class="criteria-box">
+                <h4>📊 Assessment Criteria - Part E (Key Assessment Point)</h4>
+                <ul>
+                    <li><strong>Grade 8-9:</strong> Sophisticated analysis; explores multiple structural features; evaluates effectiveness; covers whole text; subject terminology used accurately and naturally</li>
+                    <li><strong>Grade 6-7:</strong> Clear analysis with developed explanations; covers most of extract; good use of terminology; explains effects well</li>
+                    <li><strong>Grade 4-5:</strong> Some structural features identified; explanations present but may be simple; partial coverage; basic terminology</li>
+                    <li><strong>Below Grade 4:</strong> Limited identification; brief/unclear explanations; narrow focus; minimal terminology</li>
+                </ul>
+            </div>
+            
+            <button class="assess-button" onclick="assessPartE()">Assess This Response</button>
+            <button class="clear-button" onclick="clearPartE()">Clear</button>
+            <button class="print-button" onclick="window.print()">Print Feedback</button>
+            
+            <div class="feedback-panel" id="partE_feedback"></div>
+        </div>
+        
+        <!-- Overall Progress Summary -->
+        <div class="assessment-section">
+            <div class="section-header">📈 Overall Progress Summary</div>
+            
+            <div class="progress-indicator" id="overallProgress">
+                <div class="progress-item">
+                    <div class="number" id="avg_grade">-</div>
+                    <div class="label">Estimated Grade</div>
+                </div>
+                <div class="progress-item">
+                    <div class="number" id="completion_rate">0/3</div>
+                    <div class="label">Tasks Assessed</div>
+                </div>
+                <div class="progress-item">
+                    <div class="number" id="readiness">-</div>
+                    <div class="label">Checkpoint Readiness</div>
+                </div>
+            </div>
+            
+            <div id="overall_feedback" style="padding: 20px; background: white; border-radius: 5px; margin-top: 20px; display: none;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">Overall Assessment Notes</h3>
+                <div id="overall_content"></div>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<script>
+// Word count functionality
+document.getElementById('partC_response').addEventListener('input', function() {
+    updateWordCount('partC_response', 'partC_wordcount');
+});
+document.getElementById('partD_response').addEventListener('input', function() {
+    updateWordCount('partD_response', 'partD_wordcount');
+});
+document.getElementById('partE_response').addEventListener('input', function() {
+    updateWordCount('partE_response', 'partE_wordcount');
+});
+
+function updateWordCount(textareaId, countId) {
+    const text = document.getElementById(textareaId).value;
+    const words = text.trim().split(/\s+/).filter(word => word.length > 0).length;
+    document.getElementById(countId).textContent = `Word count: ${words}`;
+}
+
+// Clear functions
+function clearPartC() {
+    document.getElementById('partC_response').value = '';
+    document.getElementById('partC_feedback').classList.remove('show');
+    updateWordCount('partC_response', 'partC_wordcount');
+    updateOverallProgress();
+}
+
+function clearPartD() {
+    document.getElementById('partD_response').value = '';
+    document.getElementById('partD_feedback').classList.remove('show');
+    updateWordCount('partD_response', 'partD_wordcount');
+    updateOverallProgress();
+}
+
+function clearPartE() {
+    document.getElementById('partE_response').value = '';
+    document.getElementById('partE_feedback').classList.remove('show');
+    updateWordCount('partE_response', 'partE_wordcount');
+    updateOverallProgress();
+}
+
+// Assessment storage
+let assessmentResults = {
+    partC: null,
+    partD: null,
+    partE: null
+};
+
+// Part C Assessment
+function assessPartC() {
+    const response = document.getElementById('partC_response').value.trim();
+    
+    if (!response) {
+        alert('Please paste the student\'s response before assessing.');
+        return;
+    }
+    
+    const analysis = analyzePartC(response);
+    assessmentResults.partC = analysis;
+    displayFeedback('partC_feedback', analysis);
+    updateOverallProgress();
+}
+
+function analyzePartC(text) {
+    const words = text.trim().split(/\s+/).length;
+    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+    
+    // Keyword analysis
+    const structuralTerms = [
+        'shift', 'focus', 'flashback', 'memory', 'pace', 'slow', 'contrast', 
+        'structure', 'paragraph', 'detail', 'zoom'
+    ];
+    const effectTerms = [
+        'reader', 'creates', 'builds', 'makes', 'emphasises', 'suggests',
+        'tension', 'atmosphere', 'mood', 'feel', 'sense'
+    ];
+    const linkingTerms = [
+        'writer', 'because', 'this', 'to show', 'to create', 'to emphasise',
+        'purpose', 'intention', 'choice'
+    ];
+    
+    const structuralCount = countKeywords(text.toLowerCase(), structuralTerms);
+    const effectCount = countKeywords(text.toLowerCase(), effectTerms);
+    const linkingCount = countKeywords(text.toLowerCase(), linkingTerms);
+    
+    // Quotation usage
+    const quotations = (text.match(/["'].*?["']/g) || []).length;
+    
+    // Grade estimation
+    let grade = 0;
+    let strengths = [];
+    let improvements = [];
+    let specificExamples = [];
+    
+    // Determine grade
+    if (structuralCount >= 3 && effectCount >= 3 && linkingCount >= 2 && words >= 80) {
+        grade = words >= 120 ? 8 : 7;
+        strengths.push('Clear identification of multiple structural features');
+        strengths.push('Good explanation of effects on reader');
+        if (quotations > 0) strengths.push('Uses textual evidence to support points');
+    } else if (structuralCount >= 2 && effectCount >= 2 && words >= 50) {
+        grade = 6;
+        strengths.push('Identifies some structural features');
+        strengths.push('Attempts to explain effects');
+        improvements.push('Could identify more structural features (aim for 3+)');
+        improvements.push('Develop explanations with more detail');
+    } else if (structuralCount >= 1 && words >= 30) {
+        grade = 5;
+        strengths.push('Shows awareness of structure');
+        improvements.push('Identify at least 3 different structural features');
+        improvements.push('Explain HOW these features affect the reader');
+        improvements.push('Link analysis to the writer\'s purpose');
+    } else {
+        grade = 4;
+        improvements.push('Response is too brief - aim for at least 80 words');
+        improvements.push('Focus on identifying specific structural features (shifts in focus, use of flashback, pace changes)');
+        improvements.push('For each feature, explain the effect on the reader');
+    }
+    
+    // Specific guidance
+    if (structuralCount < 3) {
+        specificExamples.push({
+            title: 'Add More Structural Features',
+            example: 'The writer shifts focus from the house to Sarah...\nThe use of flashback creates contrast between...\nThe pace slows through detailed description of...'
+        });
+    }
+    
+    if (effectCount < 3) {
+        specificExamples.push({
+            title: 'Develop Effect Explanations',
+            example: 'This makes the reader feel anxious because...\nThis creates a sense of nostalgia which...\nThe tension builds as the reader anticipates...'
+        });
+    }
+    
+    if (!text.toLowerCase().includes('writer')) {
+        improvements.push('Remember to link your analysis to the writer\'s choices and purpose');
+        specificExamples.push({
+            title: 'Link to Writer\'s Purpose',
+            example: 'The writer does this to create emotional contrast between past happiness and present decay.'
+        });
+    }
+    
+    const nextSteps = generateNextSteps(grade, 'C');
+    
+    return {
+        grade: grade,
+        strengths: strengths,
+        improvements: improvements,
+        specificExamples: specificExamples,
+        nextSteps: nextSteps,
+        stats: {
+            words: words,
+            sentences: sentences,
+            structuralTerms: structuralCount,
+            effectTerms: effectCount
+        }
+    };
+}
+
+// Part D Assessment
+function assessPartD() {
+    const response = document.getElementById('partD_response').value.trim();
+    
+    if (!response) {
+        alert('Please paste the student\'s response before assessing.');
+        return;
+    }
+    
+    const analysis = analyzePartD(response);
+    assessmentResults.partD = analysis;
+    displayFeedback('partD_feedback', analysis);
+    updateOverallProgress();
+}
+
+function analyzePartD(text) {
+    const words = text.trim().split(/\s+/).length;
+    const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+    
+    // Check for paragraph structure
+    const hasTwoParagraphs = paragraphs >= 2;
+    
+    // Keyword analysis
+    const structuralTerms = [
+        'isolated', 'sentence', 'short', 'brief', 'paragraph', 'final', 'ending',
+        'concludes', 'structure', 'placement', 'position'
+    ];
+    const effectTerms = [
+        'pause', 'emphasise', 'emphasis', 'tension', 'suspense', 'reader',
+        'impact', 'dramatic', 'unsettling', 'leaves', 'creates', 'forces'
+    ];
+    const purposeTerms = [
+        'writer', 'because', 'to show', 'to create', 'to emphasise', 'to suggest',
+        'purpose', 'choice', 'deliberately', 'intention', 'way', 'this'
+    ];
+    
+    const structuralCount = countKeywords(text.toLowerCase(), structuralTerms);
+    const effectCount = countKeywords(text.toLowerCase(), effectTerms);
+    const purposeCount = countKeywords(text.toLowerCase(), purposeTerms);
+    
+    // Check for WHAT-HOW-WHY elements
+    const hasWhat = structuralCount >= 2;
+    const hasHow = effectCount >= 2;
+    const hasWhy = purposeCount >= 2;
+    
+    let grade = 0;
+    let strengths = [];
+    let improvements = [];
+    let specificExamples = [];
+    
+    // Determine grade
+    if (hasTwoParagraphs && hasWhat && hasHow && hasWhy && words >= 120) {
+        grade = words >= 180 ? 8 : 7;
+        strengths.push('Two well-developed paragraphs with clear structure');
+        strengths.push('Successfully identifies structural features (WHAT)');
+        strengths.push('Explains effects on reader (HOW)');
+        strengths.push('Links to writer\'s purpose (WHY)');
+    } else if (hasTwoParagraphs && (hasWhat || hasHow) && words >= 80) {
+        grade = 6;
+        strengths.push('Two paragraphs present');
+        if (hasWhat) strengths.push('Identifies structural features');
+        if (hasHow) strengths.push('Explains some effects');
+        if (!hasWhat) improvements.push('More clearly identify the specific structural features');
+        if (!hasHow) improvements.push('Develop explanation of effects on reader');
+        if (!hasWhy) improvements.push('Link your analysis to the writer\'s overall purpose');
+    } else if (words >= 50) {
+        grade = 5;
+        if (!hasTwoParagraphs) improvements.push('Write two separate paragraphs - one for isolated sentence, one for final line');
+        improvements.push('Use the WHAT-HOW-WHY framework more clearly');
+        improvements.push('Develop your explanations with more detail');
+    } else {
+        grade = 4;
+        improvements.push('Response needs more development - aim for 120+ words across two paragraphs');
+        improvements.push('Remember to analyse BOTH the isolated sentence AND the final line');
+        improvements.push('For each: identify the feature (WHAT), explain the effect (HOW), and link to purpose (WHY)');
+    }
+    
+    // Specific guidance
+    if (!hasTwoParagraphs) {
+        specificExamples.push({
+            title: 'Structure Into Two Paragraphs',
+            example: 'Paragraph 1: The writer uses a very short, isolated sentence: "The front door hung slightly open." This creates...\n\nParagraph 2: The extract ends with "Inside, the house waited." This leaves...'
+        });
+    }
+    
+    if (!hasWhat || !hasHow || !hasWhy) {
+        specificExamples.push({
+            title: 'Use WHAT-HOW-WHY Framework',
+            example: 'WHAT: The writer isolates the sentence in its own paragraph\nHOW: This forces the reader to pause and emphasises it as a significant moment\nWHY: The writer does this to intensify the suspense before revealing what Sarah sees'
+        });
+    }
+    
+    const nextSteps = generateNextSteps(grade, 'D');
+    
+    return {
+        grade: grade,
+        strengths: strengths,
+        improvements: improvements,
+        specificExamples: specificExamples,
+        nextSteps: nextSteps,
+        stats: {
+            words: words,
+            paragraphs: paragraphs,
+            hasStructure: hasTwoParagraphs
+        }
+    };
+}
+
+// Part E Assessment (Main independent task)
+function assessPartE() {
+    const response = document.getElementById('partE_response').value.trim();
+    
+    if (!response) {
+        alert('Please paste the student\'s response before assessing.');
+        return;
+    }
+    
+    const analysis = analyzePartE(response);
+    assessmentResults.partE = analysis;
+    displayFeedback('partE_feedback', analysis);
+    updateOverallProgress();
+}
+
+function analyzePartE(text) {
+    const words = text.trim().split(/\s+/).length;
+    const paragraphs = text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+    const sentences = text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+    
+    // Comprehensive keyword analysis
+    const structuralTerms = [
+        'opening', 'beginning', 'starts', 'introduces', 'establishes',
+        'middle', 'development', 'builds', 'shifts', 'moves',
+        'ending', 'concludes', 'final', 'closes', 'returns',
+        'structure', 'paragraph', 'sentence', 'focus', 'pace',
+        'repetition', 'cyclical', 'circular', 'pattern', 'contrast',
+        'juxtaposition', 'parallel', 'zoom', 'broaden', 'narrow'
+    ];
+    
+    const sophisticatedTerms = [
+        'juxtaposition', 'cyclical', 'subverts', 'manipulate', 'intensify',
+        'progressive', 'accumulated', 'compressed', 'psychological', 'implicit'
+    ];
+    
+    const effectTerms = [
+        'reader', 'creates', 'builds', 'makes', 'emphasises', 'suggests',
+        'tension', 'suspense', 'atmosphere', 'mood', 'anxiety', 'unease',
+        'anticipation', 'impact', 'dramatic', 'emotional', 'psychological'
+    ];
+    
+    const linkingTerms = [
+        'writer', 'purpose', 'intention', 'choice', 'decision', 'deliberately',
+        'because', 'to show', 'to create', 'to emphasise', 'to suggest',
+        'explores', 'transforms', 'conveys', 'reveals'
+    ];
+    
+    const analyticalPhrases = [
+        'this creates', 'this builds', 'this suggests', 'the writer',
+        'by structuring', 'structural choice', 'this is effective',
+        'particularly effective', 'this emphasises'
+    ];
+    
+    // Count occurrences
+    const structuralCount = countKeywords(text.toLowerCase(), structuralTerms);
+    const sophisticatedCount = countKeywords(text.toLowerCase(), sophisticatedTerms);
+    const effectCount = countKeywords(text.toLowerCase(), effectTerms);
+    const linkingCount = countKeywords(text.toLowerCase(), linkingTerms);
+    const analyticalCount = countPhrases(text.toLowerCase(), analyticalPhrases);
+    
+    // Coverage analysis
+    const coversBeginning = text.toLowerCase().includes('opening') || 
+                           text.toLowerCase().includes('beginning') || 
+                           text.toLowerCase().includes('start');
+    const coversMiddle = text.toLowerCase().includes('middle') || 
+                        text.toLowerCase().includes('then') ||
+                        text.toLowerCase().includes('development');
+    const coversEnd = text.toLowerCase().includes('end') || 
+                     text.toLowerCase().includes('final') || 
+                     text.toLowerCase().includes('conclud');
+    
+    const fullCoverage = coversBeginning && coversMiddle && coversEnd;
+    
+    // Quotation usage
+    const quotations = (text.match(/["'].*?["']/g) || []).length;
+    
+    let grade = 0;
+    let strengths = [];
+    let improvements = [];
+    let specificExamples = [];
+    
+    // Grade determination (Part E is the main independent assessment)
+    if (paragraphs >= 3 && structuralCount >= 8 && effectCount >= 6 && 
+        linkingCount >= 4 && fullCoverage && words >= 250) {
+        
+        if (sophisticatedCount >= 2 && analyticalCount >= 5 && words >= 300) {
+            grade = 9;
+            strengths.push('Sophisticated and exploratory structural analysis');
+            strengths.push('Comprehensive coverage of whole extract');
+            strengths.push('Perceptive explanation of writer\'s methods and effects');
+            strengths.push('Sophisticated use of subject terminology');
+            strengths.push('Evaluative approach with consideration of effectiveness');
+        } else {
+            grade = 8;
+            strengths.push('Detailed and perceptive structural analysis');
+            strengths.push('Covers all sections of the extract effectively');
+            strengths.push('Clear explanation of effects and writer\'s purpose');
+            strengths.push('Good use of subject terminology');
+        }
+        
+    } else if (paragraphs >= 3 && structuralCount >= 5 && effectCount >= 4 && words >= 180) {
+        grade = 7;
+        strengths.push('Clear structural analysis with good development');
+        if (fullCoverage) {
+            strengths.push('Covers beginning, middle, and end of extract');
+        } else {
+            improvements.push('Ensure you cover the beginning, middle, AND end of the extract');
+        }
+        strengths.push('Explains effects on reader clearly');
+        if (linkingCount < 3) {
+            improvements.push('Link more explicitly to the writer\'s overall purpose');
+        }
+        
+    } else if (paragraphs >= 2 && structuralCount >= 3 && words >= 120) {
+        grade = 6;
+        strengths.push('Some clear structural analysis present');
+        if (!fullCoverage) {
+            improvements.push('Cover the whole extract - beginning, middle, AND end');
+        }
+        improvements.push('Develop your analysis with more detailed explanation');
+        improvements.push('Aim for 3-4 well-developed paragraphs (180-250 words)');
+        
+    } else if (structuralCount >= 2 && words >= 80) {
+        grade = 5;
+        strengths.push('Shows awareness of structure');
+        improvements.push('Write more developed paragraphs (aim for 3-4 paragraphs)');
+        improvements.push('Identify more specific structural features');
+        improvements.push('Explain effects on reader in more detail');
+        improvements.push('Cover the whole extract, not just one part');
+        
+    } else {
+        grade = 4;
+        improvements.push('Response needs significant development - aim for at least 180 words');
+        improvements.push('Identify at least 5-6 different structural features');
+        improvements.push('Explain clearly how each feature affects the reader');
+        improvements.push('Cover beginning, middle, AND end of extract');
+        improvements.push('Link analysis to writer\'s purpose throughout');
+    }
+    
+    // Specific guidance based on weaknesses
+    if (!fullCoverage) {
+        specificExamples.push({
+            title: 'Ensure Full Coverage of Extract',
+            example: 'Paragraph 1: The opening establishes... [analyse beginning]\nParagraph 2: The middle section shifts focus... [analyse development]\nParagraph 3: However, the writer subverts expectations... [analyse ending]\nParagraph 4: The writer concludes by... [analyse final impression]'
+        });
+    }
+    
+    if (structuralCount < 5) {
+        specificExamples.push({
+            title: 'Identify More Structural Features',
+            example: 'Consider analysing:\n- Repetition of time markers ("Monday," "Tuesday," "Wednesday")\n- Isolated sentences for emphasis\n- Pace changes (compressed vs detailed)\n- Cyclical structure (opening/ending link)\n- Shifts in focus (internal/external)\n- Contrast between action and inaction'
+        });
+    }
+    
+    if (effectCount < 4) {
+        specificExamples.push({
+            title: 'Develop Effect Explanations',
+            example: 'Don\'t just identify features - explain their effects:\n"The repetition of time markers creates a sense of prolonged anxiety, making the reader aware that significant time has passed whilst Marcus remains paralysed by fear."'
+        });
+    }
+    
+    if (sophisticatedCount === 0 && grade >= 7) {
+        improvements.push('Use more sophisticated analytical vocabulary (e.g., juxtaposition, cyclical, subverts, intensifies)');
+    }
+    
+    if (quotations === 0) {
+        improvements.push('Reference specific quotations from the text to support your analysis');
+    }
+    
+    const nextSteps = generateNextSteps(grade, 'E');
+    
+    return {
+        grade: grade,
+        strengths: strengths,
+        improvements: improvements,
+        specificExamples: specificExamples,
+        nextSteps: nextSteps,
+        stats: {
+            words: words,
+            paragraphs: paragraphs,
+            sentences: sentences,
+            structuralTerms: structuralCount,
+            sophisticatedTerms: sophisticatedCount,
+            effectTerms: effectCount,
+            coverage: fullCoverage ? 'Full' : 'Partial'
+        }
+    };
+}
+
+// Helper functions
+function countKeywords(text, keywords) {
+    let count = 0;
+    keywords.forEach(keyword => {
+        const regex = new RegExp('\\b' + keyword + '\\w*\\b', 'gi');
+        const matches = text.match(regex);
+        if (matches) count += matches.length;
+    });
+    return count;
+}
+
+function countPhrases(text, phrases) {
+    let count = 0;
+    phrases.forEach(phrase => {
+        const regex = new RegExp(phrase, 'gi');
+        const matches = text.match(regex);
+        if (matches) count += matches.length;
+    });
+    return count;
+}
+
+function generateNextSteps(grade, part) {
+    const steps = [];
+    
+    if (grade >= 8) {
+        steps.push('Continue to maintain this high standard of analysis');
+        steps.push('Challenge yourself with the extension task (Part G)');
+        steps.push('Ready to progress to next worksheet');
+    } else if (grade >= 6) {
+        steps.push('Review the grade 8-9 model answer and identify what makes it sophisticated');
+        steps.push('Practice writing one more paragraph applying the improvements suggested');
+        steps.push('Re-read BBC Bitesize pp. 16-18 focusing on advanced techniques');
+    } else if (grade >= 4) {
+        steps.push('Re-read the model answer in Part B, noting the structure and depth');
+        steps.push('Complete guided practice sections again with more detail');
+        steps.push('Ask tutor for additional scaffolded practice before moving on');
+    } else {
+        steps.push('Work through Parts A-C again with tutor support');
+        steps.push('Focus on identifying structural features before explaining effects');
+        steps.push('Use sentence starters provided in worksheet');
+    }
+    
+    return steps;
+}
+
+function displayFeedback(panelId, analysis) {
+    const panel = document.getElementById(panelId);
+    const studentName = document.getElementById('studentName').value || 'Student';
+    
+    const gradeClass = analysis.grade >= 7 ? `grade-${analysis.grade}` : 
+                      analysis.grade >= 5 ? `grade-${analysis.grade}` : 'grade-below';
+    
+    const gradeText = analysis.grade >= 4 ? `Grade ${analysis.grade}` : 'Below Grade 4';
+    
+    let html = `
+        <div class="feedback-header">
+            <div class="grade-badge ${gradeClass}">${gradeText}</div>
+            <div class="feedback-summary">
+                <h3>${studentName}'s Performance</h3>
+                <p>Formative assessment for ${panelId.replace('_feedback', '').toUpperCase()}</p>
+            </div>
+        </div>
+    `;
+    
+    // Strengths
+    if (analysis.strengths.length > 0) {
+        html += `
+            <div class="feedback-section">
+                <h4>What's Working Well</h4>
+                <ul class="feedback-list">
+                    ${analysis.strengths.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+    }
+    
+    // Areas for improvement
+    if (analysis.improvements.length > 0) {
+        html += `
+            <div class="feedback-section needs-improvement">
+                <h4>Areas to Develop</h4>
+                <ul class="feedback-list needs-improvement">
+                    ${analysis.improvements.map(i => `<li>${i}</li>`).join('')}
+                </ul>
+            </div>
+        `;
+    }
+    
+    // Specific examples
+    if (analysis.specificExamples.length > 0) {
+        html += `<div style="margin: 20px 0;">`;
+        analysis.specificExamples.forEach(ex => {
+            html += `
+                <div class="specific-examples">
+                    <h5>${ex.title}</h5>
+                    <pre>${ex.example}</pre>
+                </div>
+            `;
+        });
+        html += `</div>`;
+    }
+    
+    // Next steps
+    html += `
+        <div class="next-steps">
+            <h4>🎯 Next Steps for ${studentName}</h4>
+            <ul>
+                ${analysis.nextSteps.map(step => `<li>${step}</li>`).join('')}
+            </ul>
+        </div>
+    `;
+    
+    // Statistics
+    if (analysis.stats) {
+        html += `
+            <div style="margin-top: 20px; padding: 15px; background: #f8f9fa; border-radius: 5px; font-size: 13px; color: #7f8c8d;">
+                <strong>Response Statistics:</strong> 
+                ${Object.entries(analysis.stats).map(([key, value]) => 
+                    `${key}: ${value}`
+                ).join(' | ')}
+            </div>
+        `;
+    }
+    
+    panel.innerHTML = html;
+    panel.classList.add('show');
+}
+
+function updateOverallProgress() {
+    const results = Object.values(assessmentResults).filter(r => r !== null);
+    
+    if (results.length === 0) return;
+    
+    const avgGrade = Math.round(results.reduce((sum, r) => sum + r.grade, 0) / results.length);
+    const completion = `${results.length}/3`;
+    
+    let readiness = 'Not Ready';
+    if (avgGrade >= 7) readiness = 'Ready';
+    else if (avgGrade >= 5) readiness = 'Nearly Ready';
+    
+    document.getElementById('avg_grade').textContent = avgGrade >= 4 ? avgGrade : '<4';
+    document.getElementById('completion_rate').textContent = completion;
+    document.getElementById('readiness').textContent = readiness;
+    
+    if (results.length === 3) {
+        const overallDiv = document.getElementById('overall_feedback');
+        const contentDiv = document.getElementById('overall_content');
+        
+        let overallMsg = '';
+        
+        if (avgGrade >= 7) {
+            overallMsg = `<p style="color: #2e7d32;"><strong>Excellent progress!</strong> ${document.getElementById('studentName').value || 'Student'} demonstrates strong understanding of structural analysis and is ready for Checkpoint 2 assessment.</p>`;
+            overallMsg += `<p>Strengths across tasks: Clear identification of structural features, good explanation of effects, appropriate use of terminology.</p>`;
+        } else if (avgGrade >= 5) {
+            overallMsg = `<p style="color: #f57c00;"><strong>Good progress with room for development.</strong> ${document.getElementById('studentName').value || 'Student'} shows understanding but needs to develop depth of analysis before Checkpoint 2.</p>`;
+            overallMsg += `<p>Focus areas: More detailed explanation of effects, fuller coverage of texts, stronger links to writer's purpose.</p>`;
+        } else {
+            overallMsg = `<p style="color: #d32f2f;"><strong>Additional support needed.</strong> ${document.getElementById('studentName').value || 'Student'} requires further scaffolded practice before progressing to Checkpoint 2.</p>`;
+            overallMsg += `<p>Recommendation: Review Parts A-C with tutor support, complete additional practice extracts, focus on identifying features before explaining effects.</p>`;
+        }
+        
+        contentDiv.innerHTML = overallMsg;
+        overallDiv.style.display = 'block';
+    }
+}
+
+// Set today's date by default
+document.getElementById('assessmentDate').valueAsDate = new Date();
+</script>
+
+</body>
+</html>
